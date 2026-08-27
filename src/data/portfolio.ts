@@ -14,6 +14,7 @@ import jsIcon from '@/assets/icons/js.svg?no-inline'
 import laravelIcon from '@/assets/icons/laravel.svg?no-inline'
 import mongodbIcon from '@/assets/icons/mongodb.svg?no-inline'
 import mysqlIcon from '@/assets/icons/mysql.svg?no-inline'
+import nodejsIcon from '@/assets/icons/nodejs.svg?no-inline'
 import phpIcon from '@/assets/icons/php.svg?no-inline'
 import pythonIcon from '@/assets/icons/python.svg?no-inline'
 import reactIcon from '@/assets/icons/react.svg?no-inline'
@@ -98,6 +99,7 @@ export const techStack: TechCategory[] = [
   {
     name: 'Backend & Database',
     items: [
+      { name: 'Node.js', icon: nodejsIcon },
       { name: 'PHP', icon: phpIcon },
       { name: 'Laravel', icon: laravelIcon },
       { name: 'MySQL', icon: mysqlIcon },

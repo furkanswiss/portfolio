@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu } from 'lucide-react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { Menu } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -18,6 +18,48 @@ type NavItem = (typeof site.nav)[number]
 const focusRing =
   'rounded-md outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white'
 
+function getHeaderOffsetPx() {
+  const header = document.getElementById('top')
+  return header?.getBoundingClientRect().height ?? 80
+}
+
+function scrollToSection(href: string) {
+  const id = href.replace('#', '')
+  const hash = href === '#top' || href === '' ? '#home' : href
+
+  const scroll = () => {
+    if (id === 'home' || id === 'top' || id === '') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      history.pushState(null, '', hash)
+      return
+    }
+
+    const section = document.getElementById(id)
+    if (!section) {
+      return
+    }
+
+    const headerHeight = getHeaderOffsetPx()
+    const sectionTop = window.scrollY + section.getBoundingClientRect().top
+    const target = Math.max(0, sectionTop - headerHeight)
+
+    window.scrollTo({ top: target, behavior: 'smooth' })
+    history.pushState(null, '', hash)
+  }
+
+  requestAnimationFrame(scroll)
+}
+
+function onSectionLinkClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  href: string,
+  onSelect?: () => void
+) {
+  event.preventDefault()
+  scrollToSection(href)
+  onSelect?.()
+}
+
 function Brand({
   onSelect,
   className,
@@ -27,8 +69,8 @@ function Brand({
 }) {
   return (
     <a
-      href="#top"
-      onClick={onSelect}
+      href="#home"
+      onClick={(event) => onSectionLinkClick(event, '#home', onSelect)}
       className={cn(
         'font-mono text-sm font-semibold tracking-tight transition-opacity duration-200 hover:opacity-80',
         focusRing,
@@ -58,7 +100,7 @@ function NavLink({
     <a
       href={item.href}
       aria-current={isActive ? 'page' : undefined}
-      onClick={onSelect}
+      onClick={(event) => onSectionLinkClick(event, item.href, onSelect)}
       className={cn(
         'group relative inline-flex items-center px-1 py-1.5 text-sm transition-colors duration-200',
         isActive ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900',
@@ -75,29 +117,6 @@ function NavLink({
         )}
       />
     </a>
-  )
-}
-
-function ContactButton({
-  onSelect,
-  className,
-}: {
-  onSelect?: () => void
-  className?: string
-}) {
-  return (
-    <Button
-      asChild
-      className={cn(
-        'h-9 gap-1.5 bg-gradient-to-r from-indigo-500 to-violet-500 px-4 text-white shadow-sm transition-opacity duration-200 hover:from-indigo-500 hover:to-violet-500 hover:opacity-90',
-        className
-      )}
-    >
-      <a href={site.cta.href} onClick={onSelect}>
-        {site.cta.label}
-        <ArrowUpRight aria-hidden />
-      </a>
-    </Button>
   )
 }
 
@@ -141,7 +160,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header id="top" className="sticky top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+    <header id="top" className="sticky top-0 z-50 bg-background px-4 pt-4 sm:px-6 sm:pt-5">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/85 px-5 shadow-sm backdrop-blur-md sm:px-6">
         <Brand />
 
@@ -159,8 +178,6 @@ export function Header() {
               ))}
             </ul>
           </nav>
-
-          <ContactButton className="hidden sm:inline-flex" />
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
@@ -198,13 +215,6 @@ export function Header() {
                   ))}
                 </ul>
               </nav>
-
-              <div className="px-4 sm:hidden">
-                <ContactButton
-                  className="w-full"
-                  onSelect={() => setMenuOpen(false)}
-                />
-              </div>
             </SheetContent>
           </Sheet>
         </div>

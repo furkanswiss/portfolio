@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+@import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
@@ -9,6 +10,7 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Geist Variable', sans-serif;
+    --font-inter: 'Inter Variable', 'Inter', sans-serif;
     --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -139,6 +141,14 @@
     }
   html {
     @apply scroll-smooth font-sans;
-    scroll-padding-top: calc(var(--header-offset) + 2rem);
+    scroll-padding-top: var(--header-offset);
     }
+
+  #home,
+  #about,
+  #portfolio,
+  #experience,
+  #contact {
+    scroll-margin-top: var(--header-offset);
+  }
 }

@@ -1,3 +1,4 @@
+
 /**
  * Screenshots live in `src/assets/projects` and are matched by file name:
  * a project with `slug: 'aybu-asec'` picks up `aybu-asec.png|jpg|jpeg|webp`.
@@ -16,6 +17,15 @@ function projectImage(slug: string): string | undefined {
   return entry?.[1]
 }
 
+export type ProjectDetails = {
+  role: string
+  duration: string
+  summary: string[]
+  techStack: string[]
+  contribution: string[]
+  liveWebsite?: string
+}
+
 export type Project = {
   slug: string
   title: string
@@ -23,6 +33,7 @@ export type Project = {
   image?: string
   demoHref?: string
   detailsHref?: string
+  details?: ProjectDetails
 }
 
 export const projects: Project[] = [
@@ -33,7 +44,23 @@ export const projects: Project[] = [
       'Official website of the AYBU Software Engineering Club, built to manage events, announcements, career opportunities, and community content.',
     image: projectImage('aybu-asec'),
     demoHref: 'https://aybuasec.org',
-    detailsHref: '#',
+    details: {
+      role: 'Full-Stack Developer',
+      duration: '~1 Year',
+      summary: [
+        'Contributed to the development and continuous improvement of the official website of ASEC, the Software Engineering Club of Ankara Yıldırım Beyazıt University.',
+        'Worked on building and maintaining features including user authentication, announcements, events, job and internship listings, blog content, gallery management, and other community-focused functionality.',
+      ],
+      techStack: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript', 'Docker'],
+      contribution: [
+        'Developed and maintained new website features',
+        'Worked with PHP and MySQL for backend functionality',
+        'Implemented database-driven content management',
+        'Improved existing pages and user experience',
+        'Worked on debugging, maintenance, and performance improvements',
+      ],
+      liveWebsite: 'https://aybuasec.org',
+    },
   },
   {
     slug: 'autochat-discord',
